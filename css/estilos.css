@@ -1,0 +1,460 @@
+/* =========================================================
+   1. VARIABLES Y TEMA OSCURO
+   Guardamos los colores en variables para cambiar de tema
+   fácilmente y no repetir códigos hexadecimales.
+   ========================================================= */
+:root {
+    --bg: #f5f4f8;
+    --card: #ffffff;
+    --hero: #6b129e;
+    --text: #1b1920;
+    --muted: #656070;
+    --purple: #6b129e;
+    --purple-dark: #3b0863;
+    --purple-soft: #f0e4f8;
+    --border: #dcd6e4;
+}
+
+/* Al poner data-theme="dark" en el HTML se sobrescriben las variables */
+[data-theme="dark"] {
+    --bg: #141218;
+    --card: #1f1b26;
+    --hero: #460b68;
+    --text: #f2eff7;
+    --muted: #a8a0b5;
+    --purple: #b05ce6;
+    --purple-dark: #7d29b5;
+    --purple-soft: #2e1d3d;
+    --border: #342d40;
+}
+
+/* =========================================================
+   2. RESET Y ESTILOS BASE
+   Quitamos márgenes por defecto y fijamos tipografía y enlaces.
+   ========================================================= */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* =========================================================
+   3. CABECERA
+   Logo a la izquierda y controles (idioma + tema) a la derecha.
+   ========================================================= */
+header {
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header .logo a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-img {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+header .logo h1 {
+    font-size: 22px;
+    color: var(--purple);
+}
+
+.acciones-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+#select-idioma {
+    width: auto;
+    padding: 6px 10px;
+    font-size: 14px;
+    color: var(--text);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+#btn-tema {
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 7px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* =========================================================
+   4. FORMULARIOS
+   Estilos comunes para etiquetas, inputs de texto y selects.
+   ========================================================= */
+label {
+    display: block;
+    font-weight: bold;
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+input[type="text"],
+select {
+    width: 100%;
+    padding: 10px;
+    font-size: 15px;
+    color: var(--text);
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+}
+
+/* =========================================================
+   5. VISTA HOME
+   Portada morada con formulario a la izquierda e imagen a la derecha.
+   ========================================================= */
+.layout-home {
+    background: var(--hero);
+    padding: 45px 5%;
+    min-height: calc(100vh - 61px);
+}
+
+.hero-buscador {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+}
+
+.hero-contenido {
+    flex: 1;
+}
+
+.hero-contenido h2 {
+    color: #ffffff;
+    font-size: 34px;
+    margin-bottom: 10px;
+}
+
+.hero-contenido > p {
+    color: #f3e8ff;
+    margin-bottom: 24px;
+}
+
+#form-cuestionario {
+    background: var(--card);
+    padding: 24px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+#form-cuestionario button[type="submit"] {
+    background: var(--purple-dark);
+    color: #ffffff;
+    border: none;
+    padding: 12px;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.hero-imagen {
+    flex: 0 0 300px;
+    text-align: center;
+}
+
+.paella-hero {
+    width: 280px;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 5px solid #ffffff;
+}
+
+/* =========================================================
+   6. VISTA RESULTADOS
+   Panel lateral de filtros y listado de tarjetas a la derecha.
+   ========================================================= */
+.layout-resultados {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 0 5%;
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+}
+
+#filtros {
+    width: 250px;
+    flex-shrink: 0;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+}
+
+#filtros h2 {
+    font-size: 18px;
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+}
+
+#form-filtros {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+#btn-limpiar-filtros {
+    background: transparent;
+    color: var(--purple);
+    border: 1px solid var(--purple);
+    padding: 9px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.layout-resultados > section:last-child {
+    flex: 1;
+}
+
+.cabecera-resultados {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+#contador-resultados {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+#contenedor-resultados {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+/* Tarjeta de cada local */
+.tarjeta-local {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    cursor: pointer;
+}
+
+.tarjeta-local:focus {
+    outline: 2px solid var(--purple);
+    outline-offset: 2px;
+}
+
+.tarjeta-cabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.badge-valoracion {
+    background: var(--purple-soft);
+    color: var(--purple);
+    font-weight: bold;
+    font-size: 14px;
+    padding: 4px 10px;
+    border-radius: 6px;
+}
+
+.tarjeta-precio,
+.tarjeta-resumen {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.tarjeta-precio {
+    color: var(--text);
+}
+
+.tarjeta-acciones {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+    flex-wrap: wrap;
+}
+
+.btn-leer-card,
+.btn-ver-detalle,
+.btn-maps {
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-leer-card {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
+.btn-ver-detalle {
+    color: var(--purple);
+    border: 1px solid var(--purple);
+}
+
+.btn-maps {
+    background: var(--purple);
+    color: #ffffff;
+}
+
+/* =========================================================
+   7. VISTA DETALLE
+   Ficha centrada con la información completa del local.
+   ========================================================= */
+.layout-detalle {
+    max-width: 750px;
+    margin: 30px auto;
+    padding: 0 5%;
+}
+
+.navegacion-retorno {
+    margin-bottom: 16px;
+}
+
+#btn-volver {
+    font-weight: bold;
+    color: var(--purple);
+}
+
+.ficha-local {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 24px;
+}
+
+.ficha-cabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 18px;
+}
+
+.ficha-cuerpo {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    color: var(--muted);
+}
+
+.ficha-cuerpo strong {
+    color: var(--text);
+}
+
+.ficha-pie {
+    margin-top: 22px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* =========================================================
+   8. ESTADOS VACÍOS Y DE ERROR
+   Mensajes cuando no hay locales o falla algo.
+   ========================================================= */
+.sin-resultados,
+.mensaje-error {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 30px 16px;
+    text-align: center;
+    color: var(--muted);
+}
+
+.mensaje-error {
+    border-color: #d9383a;
+    color: #d9383a;
+}
+
+/* =========================================================
+   9. RESPONSIVE (MÓVIL)
+   En pantallas de 768px o menos apilamos bloques en columna.
+   ========================================================= */
+@media (max-width: 768px) {
+    .hero-buscador,
+    .layout-resultados,
+    .tarjeta-cabecera,
+    .ficha-cabecera,
+    .tarjeta-acciones,
+    .ficha-pie {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .hero-buscador {
+        text-align: center;
+    }
+
+    #form-cuestionario {
+        text-align: left;
+    }
+
+    .paella-hero {
+        width: 200px;
+        height: 200px;
+        margin: 0 auto;
+    }
+
+    #filtros {
+        width: 100%;
+    }
+
+    .btn-leer-card,
+    .btn-ver-detalle,
+    .btn-maps {
+        text-align: center;
+    }
+}
